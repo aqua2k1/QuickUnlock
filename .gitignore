@@ -9,7 +9,12 @@ build
 # Signing keys and local secrets (back up privately)
 *.jks
 *.keystore
+*.p12
+*.pfx
 /keystore.properties
 /signing.properties
 .env
 .env.*
+
+# Python script test caches
+__pycache__/
