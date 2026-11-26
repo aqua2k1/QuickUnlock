@@ -4,8 +4,9 @@
 
     <application
         android:name=".App"
-        android:description="@android:string/unknownName"
-        android:label="QuickUnlock"
+        android:allowBackup="false"
+        android:description="@string/module_description"
+        android:label="@string/app_name"
         android:theme="@android:style/Theme.DeviceDefault"
         tools:ignore="MissingApplicationIcon">
         <activity

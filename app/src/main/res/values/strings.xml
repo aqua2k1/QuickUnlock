@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuickUnlock</string>
+    <string name="framework_disconnected">尚未连接 Xposed 框架。请在 Vector 中启用模块，作用域仅选 SystemUI。</string>
+    <string name="framework_connected">框架：%1$s · API %2$d（不代表锁屏功能已启用）</string>
+    <string name="module_scope">作用域：%1$s</string>
+    <string name="unavailable">不可用</string>
+    <string name="module_description">按系统已设置的 PIN 长度显示圆点，输入完整后自动确认，同时保留手动确认键。\n\n仅在环境检查通过后启用。不支持、长度未知或原生自动确认已开启时，保留系统界面。\n\n首次启用或更新后需重启 SystemUI。模块不保存 PIN，也不绕过系统验证。恢复方法见仓库 README。</string>
+</resources>
