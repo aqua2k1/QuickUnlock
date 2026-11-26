@@ -15,6 +15,3 @@ build
 /signing.properties
 .env
 .env.*
-
-# Python script test caches
-__pycache__/
