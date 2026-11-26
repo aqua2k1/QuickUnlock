@@ -1,0 +1,15 @@
+*.iml
+.DS_Store
+.gradle
+/.idea
+/captures
+/local.properties
+build
+
+# Signing keys and local secrets (back up privately)
+*.jks
+*.keystore
+/keystore.properties
+/signing.properties
+.env
+.env.*
