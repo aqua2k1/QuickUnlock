@@ -1,44 +1,25 @@
 # QuickUnlock
 
-基于官方 `libxposed/example` 创建的独立 Android / Xposed 模块工程，计划用于研究锁屏 PIN 自动确认。
+面向 Android 锁屏的 Xposed 模块，旨在实现输入 PIN 后自动确认解锁，省去手动点击确认键的步骤。
+
+## 产品定位
+
+- **自动确认**：在锁屏界面输入完指定长度的 PIN（计划支持 4 位 PIN）后自动触发提交。
+- **不降低安全性**：仅调整提交时机，不绕过系统锁屏凭证校验，不记录、保存或上传用户 PIN。
 
 ## 当前状态
 
-- **仅初始化模板，尚未实现四位 PIN 自动确认。**
-- 保留上游示例代码、包名和作用域；不要将它作为已完成的锁屏模块启用。
-- 未向手机安装本工程，未修改手机密码或锁屏配置。
+> **开发中（尚未可用）**
 
-## 来源与版本
+- 当前仅完成工程初始化，**尚未实现锁屏 PIN 自动确认功能**。
+- 仓库内仍保留上游模板的示例代码、包名和作用域，请勿将其作为已完成的锁屏模块安装或启用。
+- 尚未在真机上进行锁屏功能验证。
 
-- 模板：https://github.com/libxposed/example
-- 基础提交：`b94ee7e5f53d7039d38446b61605d6fa2a393c8f`
-- 上游许可证：Apache-2.0，见 `LICENSE`，保留现有版权声明。
-- 模板使用现代 libxposed API `102.0.0`。
-- Vector v2.2 固定的 API 提交为 `39cac0845771547c9c67a3e3ce255af110a54a0e`，其版本同为 `102.0.0`；接口版本匹配不等于锁屏功能已经验证。
+## 兼容性与风险提示
 
-## 构建
+- 计划基于现代 libxposed API（`102.0.0`）实现，需配合支持该 API 版本的 Xposed 框架（例如 Vector v2.2 及兼容版本）使用。
+- 锁屏相关 Hook 涉及 `SystemUI`，在实机启用前需确认系统版本兼容性，并提前准备停用模块的恢复方案。
 
-沿用模板的构建配置：JDK 21、Android SDK Platform 37、Build Tools 37.0.0。Gradle 由仓库内 Wrapper 获取。
+## 许可证
 
-```sh
-# 先安装 JDK 和 SDK，配置 JAVA_HOME、ANDROID_HOME 或 local.properties
-./gradlew assembleDebug
-```
-
-默认 APK 输出：`app/build/outputs/apk/debug/app-debug.apk`。
-
-初始化时本机仅检测到 JDK 17，未配置 ANDROID_HOME / ANDROID_SDK_ROOT，因此尚未执行 APK 构建或设备测试。
-
-## Git 与备份
-
-本目录是独立 Git 仓库。尚未创建 GitHub 远端、尚未推送。
-
-提交源码、构建配置和 Gradle Wrapper；不提交构建缓存、设备日志、密码、Token 或签名私钥。
-
-签名密钥应另行安全备份。当前模板的 release 配置沿用上游 debug 签名，仅供开发，不应当作正式发布签名方案。
-
-## 安全边界
-
-后续实现仅调整提交时机，不绕过系统凭证验证，不记录或保存 PIN。
-
-涉及 SystemUI 的 Hook 在安装前需要验证兼容性，并准备停用模块的恢复方案。
+本项目基于官方 [libxposed/example](https://github.com/libxposed/example) 模板创建，遵循 Apache-2.0 许可证，详见 [LICENSE](LICENSE)。
