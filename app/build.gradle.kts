@@ -19,7 +19,8 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles("proguard-rules.pro")
-            signingConfig = signingConfigs["debug"]
+            // Deliberately unsigned here. CI signs with apksigner after Gradle exits,
+            // so the private key and passwords never enter Gradle or its caches.
         }
     }
 
