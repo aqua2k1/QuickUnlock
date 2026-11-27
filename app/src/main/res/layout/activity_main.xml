@@ -24,6 +24,23 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp" />
 
+    <Switch
+        android:id="@+id/switch_show_indicator"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:checked="true"
+        android:enabled="false"
+        android:text="@string/show_indicator_title" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:alpha="0.72"
+        android:text="@string/show_indicator_desc"
+        android:textAppearance="?android:textAppearanceSmall" />
+
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

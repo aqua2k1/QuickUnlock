@@ -12,19 +12,30 @@ public final class PinSession {
         void failed(PinSession session, Throwable failure);
     }
 
+    public interface IndicatorPolicy {
+        boolean showIndicator();
+    }
+
     public final BoundPin pin;
     private final AutoSubmitState state;
     private final ActivationController activation;
     private final PinIndicator indicator = new PinIndicator();
     private final FailureHandler failureHandler;
+    private final IndicatorPolicy indicatorPolicy;
     private Runnable pending;
     private boolean active;
     private int lastLength;
 
     public PinSession(BoundPin pin, FailureHandler failureHandler)
             throws ReflectiveOperationException {
+        this(pin, failureHandler, () -> true);
+    }
+
+    public PinSession(BoundPin pin, FailureHandler failureHandler, IndicatorPolicy indicatorPolicy)
+            throws ReflectiveOperationException {
         this.pin = pin;
         this.failureHandler = failureHandler;
+        this.indicatorPolicy = indicatorPolicy;
         lastLength = pin.inputLength();
         state = new AutoSubmitState(pin.targetLength, lastLength);
         activation = new ActivationController(pin);
@@ -32,7 +43,7 @@ public final class PinSession {
 
     public void activate() {
         active = true;
-        activation.apply();
+        syncIndicatorVisibility();
     }
 
     public void onInputChanged() throws ReflectiveOperationException {
@@ -80,13 +91,21 @@ public final class PinSession {
     public void reapplyUi() throws ReflectiveOperationException {
         if (!active) return;
         requireValidEnvironment();
-        activation.apply();
+        syncIndicatorVisibility();
     }
 
     public boolean draw(Canvas canvas) throws ReflectiveOperationException {
-        if (!active) return false;
+        if (!active || !indicatorPolicy.showIndicator()) return false;
         indicator.draw(canvas, pin.input, pin.targetLength, pin.inputLength(), pin.color());
         return true;
+    }
+
+    private void syncIndicatorVisibility() {
+        if (indicatorPolicy.showIndicator()) {
+            activation.apply();
+        } else {
+            activation.restore();
+        }
     }
 
     public void deactivate() {

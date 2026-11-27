@@ -20,6 +20,7 @@ public final class PinHookInstaller {
     private static final String TAG = "QuickUnlock";
     private final XposedModule module;
     private final Android16PinAdapter adapter;
+    private final PinSession.IndicatorPolicy indicatorPolicy;
     private final List<HookHandle> hooks = new ArrayList<>();
     private final Map<Object, PinSession> controllers = new IdentityHashMap<>();
     private final Map<Object, PinSession> inputs = new IdentityHashMap<>();
@@ -30,8 +31,16 @@ public final class PinHookInstaller {
     }
 
     public PinHookInstaller(XposedModule module, Android16PinAdapter adapter) {
+        this(module, adapter, () -> true);
+    }
+
+    public PinHookInstaller(
+            XposedModule module,
+            Android16PinAdapter adapter,
+            PinSession.IndicatorPolicy indicatorPolicy) {
         this.module = module;
         this.adapter = adapter;
+        this.indicatorPolicy = indicatorPolicy;
     }
 
     public void install() {
@@ -109,7 +118,7 @@ public final class PinHookInstaller {
             module.log(Log.INFO, TAG, "session not eligible; original UI retained");
             return;
         }
-        PinSession session = new PinSession(bound, (ignored, failure) -> failAll(failure));
+        PinSession session = new PinSession(bound, (ignored, failure) -> failAll(failure), indicatorPolicy);
         // Register before mutating UI, so a partial activation is also recoverable.
         controllers.put(controller, session);
         inputs.put(bound.input, session);
